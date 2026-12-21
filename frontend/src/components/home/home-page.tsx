@@ -8,7 +8,7 @@ import { ContentImage, SchoolImage } from "@/components/media/school-image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { AdmissionsCta } from "@/components/layout/admissions-cta";
+import { AdmissionProcessLink, AdmissionsCta } from "@/components/layout/admissions-cta";
 import { updateHref } from "@/lib/updates";
 import { resolveMedia } from "@/lib/media";
 import { fieldText } from "@/lib/content";
@@ -113,7 +113,9 @@ export function HomePage({ content }: { content: PublicContent }) {
             ))}
           </div>
         </section>
-        <AdmissionsCta showProcess />
+        <section className="home-admissions-overview" aria-label="Admissions">
+          <AdmissionProcessLink />
+        </section>
         <CampusPreviews content={content} />
         <PrincipalMessage content={content} />
         <ParentTestimonials content={content} />
@@ -124,6 +126,7 @@ export function HomePage({ content }: { content: PublicContent }) {
           showGallery={homepage?.fields.showGallery !== false && content.albums.length > 0}
         />
         <ContactPreview content={content} />
+        <AdmissionsCta showProcess />
       </div>
     </main>
   );
