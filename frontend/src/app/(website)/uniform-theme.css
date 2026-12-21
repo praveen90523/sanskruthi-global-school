@@ -136,8 +136,15 @@ body:has(.public-site) {
 .public-site main .section-heading:after { content:""; position:absolute; inset:auto auto 0 0; width:48px; height:4px; background:var(--yellow); border-radius:3px }
 .public-site .section-heading {position:relative}
 .public-site .utility-bar,.public-site .admissions-cta {background:var(--gradient-primary)}
-.public-site .utility-inner {min-height:32px;justify-content:center}
-.public-site .utility-email {margin-left:0}
+.public-site .utility-inner {min-height:32px;justify-content:space-between;gap:6px}
+.utility-location,.utility-contacts {display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.utility-contacts {gap:1.5rem}
+.public-site .utility-inner svg {width:16px;height:16px}
+@media(max-width:600px){
+ .public-site .utility-inner {font-size:12px;flex-wrap:nowrap}
+ .utility-contacts {flex-direction:column;align-items:flex-end;gap:2px}
+ .public-site .utility-inner svg {width:14px;height:14px}
+}
 .public-site .utility-inner svg {color:white}
 .public-site .header-inner {min-height:82px;padding-block:7px}
 .public-site .brand-name {font-size:clamp(16px,1.55vw,23px); text-transform:none;line-height:1.15}
@@ -221,8 +228,9 @@ body:has(.public-site) {
 .programme-cards article,.journey li,.journey>div {border-radius:14px;overflow:hidden;background:#eff9fa;box-shadow:0 3px 12px #003b4a1a}
 .programme-cards .media-frame {aspect-ratio:2.6;border-radius:0}
 .programme-cards a {display:block;padding:7px 12px;font-size:14px;color:var(--ink)}
+.programme-grades {display:block;margin-block:4px;color:var(--teal-deep);font-weight:600}
 .programme-cards a:hover {text-decoration:underline}
-.programme-cards strong {font:800 17px var(--font-heading)}
+.programme-cards strong {display:block;font:800 17px var(--font-heading)}
 .public-site .school-home .journey {background:linear-gradient(160deg,#005861,#00767b 55%,#bce9e4);border-radius:22px;text-align:center;padding:24px;color:white}
 .journey h2 {color:white;font-size:clamp(24px,2.6vw,38px)}
 .journey ol {grid-template-columns:repeat(5,1fr);margin-top:52px;position:relative}
@@ -269,13 +277,14 @@ body:has(.public-site) {
  .public-site .header-brand .brand-caption {font-size:8px}
  .public-site .school-home .hero-actions {flex-wrap:wrap}
 }
-@media(max-width:420px){
- .slide-controls {display:grid;grid-template-columns:repeat(10,24px);justify-items:center;padding:2px 8px 6px}
- .slide-controls button:not(.slide-dot) {grid-row:1;width:44px;height:40px}
- .slide-controls button:first-child {grid-column:5 / span 2}
- .slide-controls button:nth-child(2) {grid-column:3 / span 2}
- .slide-controls button:last-child {grid-column:7 / span 2}
- .slide-controls .slide-dot {grid-row:2;height:24px}
+.slide-pause {position:absolute;z-index:3;right:4%;bottom:59px;color:white;background:#003b4ade;font-size:12px;padding:6px 10px;border-radius:16px;cursor:pointer}
+.public-site .slide-pause:focus-visible {outline:2px solid white}
+@media(max-width:800px){
+ .slide-pause {bottom:50px}
+}
+@media(max-width:620px){
+ .slide-pause {position:relative;display:block;bottom:auto;right:auto;margin:6px auto 0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+ .slide-controls {margin-top:2px}
 }
 @media(max-width:359px){
  .highlights {grid-template-columns:repeat(2,minmax(0,1fr))}

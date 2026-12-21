@@ -31,12 +31,12 @@ export const infrastructureHighlights: readonly CampusFeature[] = [
 export const sportsProgrammes: readonly CampusPhotoCard[] = [
   { title: "Swimming", icon: "swimming", slotId: "sports-clubs.swimming" },
   { title: "Archery", icon: "target", slotId: "sports-clubs.archery" },
-  { title: "Wushu", icon: "movement", slotId: "sports-clubs.wushu" },
-  { title: "Cricket", icon: "ball", slotId: "sports-clubs.cricket" },
+  { title: "Wushu", icon: "wushu", slotId: "sports-clubs.wushu" },
+  { title: "Cricket", icon: "cricket", slotId: "sports-clubs.cricket" },
   { title: "Ball Games", icon: "ball", slotId: "sports-clubs.ball-games" },
-  { title: "Pickleball", icon: "racket", slotId: "sports-clubs.pickleball" },
+  { title: "Pickleball", icon: "pickleball", slotId: "sports-clubs.pickleball" },
   { title: "Chess", icon: "chess", slotId: "sports-clubs.chess" },
-  { title: "Badminton", icon: "racket", slotId: "sports-clubs.badminton" },
+  { title: "Badminton", icon: "badminton", slotId: "sports-clubs.badminton" },
 ];
 export const coCurricularActivities: readonly CampusFeature[] = [
   { title: "Music", icon: "music" }, { title: "Dance", icon: "dance" },

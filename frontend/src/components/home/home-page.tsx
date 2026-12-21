@@ -1,7 +1,7 @@
-import { PrincipalMessage, ParentTestimonials, CommunityPreviews, ParentResourcesPreview } from "./home-overviews";
-import { PreviewHighlights } from "@/components/media/preview-highlights";
+import { CampusPreviews, ContactPreview, PrincipalMessage, ParentTestimonials, CommunityPreviews, ParentResourcesPreview } from "./home-overviews";
+import { academicStages } from "@/config/academics";
 import Link from "next/link";
-import { school, academicProgrammes } from "@/config/site";
+import { school } from "@/config/site";
 import type { PublicContent } from "@/types/content";
 import { HeroMedia } from "@/components/media/hero-media";
 import { ContentImage, SchoolImage } from "@/components/media/school-image";
@@ -29,12 +29,12 @@ function NewsPreview({ content }: { content: PublicContent }) {
     ...content.events.map((item) => ({ ...item, label: "Event", kind: "events" as const, date: item.startsAt })),
   ].sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)).slice(0, 3);
 
-  
+  if (!updates.length) return null;
 
   return (
     <section className="home-news section-space" aria-labelledby="news-title">
       <div className="section-topline"><SectionHeading id="news-title">News & Events</SectionHeading><ButtonLink href="/news-events" variant="outline">View All Updates</ButtonLink></div>
-      {!updates.length && (content.media.assets["preview/news-events/race"] ? <PreviewHighlights library={content.media} /> : <p>There are no published updates yet.</p>)}<div className="news-grid">{updates.map((item) => (
+      <div className="news-grid">{updates.map((item) => (
         <article className="news-card" key={`${item.label}-${item.id}`}>
           <ContentImage assetId={item.coverAssetId} label={item.title} library={content.media} sizes="(min-width: 768px) 30vw, 90vw" />
           <div><span className="eyebrow">{item.label}</span><h3><Link href={updateHref({ kind: item.kind, id: item.slug })}>{item.title} &rarr;</Link></h3><p>{item.summary}</p>{!Number.isNaN(Date.parse(item.date)) && <time dateTime={item.date}>{new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" }).format(new Date(item.date))}</time>}</div>
@@ -99,36 +99,31 @@ export function HomePage({ content }: { content: PublicContent }) {
         <section className="programmes-section section-space" aria-labelledby="programmes-title">
           <div className="section-topline"><SectionHeading id="programmes-title">Our Academic Programmes</SectionHeading><ButtonLink href="/academics" variant="outline">View All Programmes</ButtonLink></div>
           <div className="programme-cards">
-            {academicProgrammes.slice(0, 4).map((stage, index) => (
+            {academicStages.slice(0, 4).map((stage, index) => (
               <article key={stage.id}>
                 <SchoolImage library={content.media} slotId={stage.mediaSlot} sizes="(min-width: 900px) 24vw, 48vw" />
-                {academicProgrammes.slice(index, index === 3 ? 5 : index + 1).map(item =>
-                  <Link key={item.id} href={`/academics#${item.id}`}><strong>{item.title}</strong> {item.grades} &rarr;</Link>)}
+                {academicStages.slice(index, index === 3 ? 5 : index + 1).map(item => (
+                  <Link key={item.id} href={`/academics#${item.id}`}>
+                    <strong>{item.title} &rarr;</strong>
+                    {index < 3 && <span className="programme-grades">{item.grades}</span>}
+                    <span>{item.description}</span>
+                  </Link>
+                ))}
               </article>
             ))}
           </div>
         </section>
-        <section className="journey section-space">
-          <h2>A Journey of Excellence Since {school.established}</h2>
-          <p>{fieldText(homepage, "whyChoose") || "Rooted in values. Driven by learning. Preparing students for tomorrow."}</p>
-          <ol>{([
-            ["calendar", school.established, "Our school opened in Bonangi."],
-            ["book", "CBSE", "Learning follows the CBSE and NCERT curriculum."],
-            ["leaf", "Green campus", "Space to learn close to nature."],
-            ["graduation", "Nursery to XII", "Five streams in Classes XI and XII."],
-            ["users", "Today", fieldText(about, "vision") || "Building self-discipline and perseverance."],
-          ] as const).map(([icon, title, copy]) => <li key={title}><Icon name={icon} /><strong>{title}</strong>{copy}</li>)}</ol>
-          <div><span>CBSE affiliation {school.affiliation}</span><span>School code {school.code}</span><span>Nursery to XII</span><span>Day boarding & residential</span></div>
-        </section>
+        <AdmissionsCta showProcess />
+        <CampusPreviews content={content} />
         <PrincipalMessage content={content} />
         <ParentTestimonials content={content} />
+        {homepage?.fields.showParentResources !== false && <ParentResourcesPreview />}
+        {homepage?.fields.showEvents !== false && <NewsPreview content={previewContent} />}
         <CommunityPreviews content={previewContent}
           showAchievements={homepage?.fields.showAchievements === true && previewContent.achievements.length > 0}
-          showGallery={homepage?.fields.showGallery === true && content.albums.some(album => !album.id.startsWith("sample-"))}
+          showGallery={homepage?.fields.showGallery !== false && content.albums.length > 0}
         />
-        {homepage?.fields.showParentResources === true && <ParentResourcesPreview />}
-        {homepage?.fields.showEvents !== false && <NewsPreview content={previewContent} />}
-        <div className="section-space"><AdmissionsCta /></div>
+        <ContactPreview content={content} />
       </div>
     </main>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { isPublicMediaUrl, resolveMedia } from "@/lib/media";
 import type { MediaLibrary } from "@/types/content";
 import { SchoolImage } from "./school-image";
@@ -49,7 +49,8 @@ export function HeroMedia({ library, children, actions }: {
   const [focus, setFocus] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
-  const running = count > 1 && !paused && !focus && !hidden && !filmOpen;
+  const [interacting, setInteracting] = useState(false);
+  const running = !interacting && count > 1 && !paused && !focus && !hidden && !filmOpen;
 
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -68,11 +69,15 @@ export function HeroMedia({ library, children, actions }: {
     };
   }, []);
 
+  const advance = useEffectEvent(() => {
+    if (!pending && next) setPending({ slot: next, direction: 1 });
+  });
+
   useEffect(() => {
-    if (!running || pending || !next) return;
-    const timer = window.setTimeout(() => setPending({ slot: next, direction: 1 }), 5000);
-    return () => window.clearTimeout(timer);
-  }, [running, pending, next]);
+    if (!running) return;
+    const timer = window.setInterval(advance, 5000);
+    return () => window.clearInterval(timer);
+  }, [running]);
 
   // Keep the outgoing frame on screen until the incoming photo has decoded.
   useEffect(() => {
@@ -116,6 +121,10 @@ export function HeroMedia({ library, children, actions }: {
 
   return (
     <section className="home-hero" aria-labelledby="home-title"
+      onPointerDown={() => setInteracting(true)}
+      onPointerUp={() => setInteracting(false)}
+      onPointerCancel={() => setInteracting(false)}
+      onPointerLeave={() => setInteracting(false)}
       onFocus={event => setFocus(event.target.matches(":focus-visible"))}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocus(false); }}
       onTouchStart={event => {
@@ -168,20 +177,20 @@ export function HeroMedia({ library, children, actions }: {
             </button>}
           </div>
         </div>
-        {count > 1 && <div className="slide-controls" role="group" aria-label="School photos">
-          <button aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => {
+        {count > 1 && <>
+          <button type="button" className="slide-pause" onClick={() => {
             setFocus(false);
             setPaused(!paused);
-          }}>
-            <Icon name={paused ? "play" : "pause"} />
-          </button>
-          <button aria-label="Previous campus photo" onClick={() => move(-1)}>&lsaquo;</button>
-          {slides.map((slot, i) => <button key={slot} className="slide-dot" aria-label={`Campus photo ${i + 1}`}
-            aria-current={current === i} onClick={() => {
-              if (!pending && current !== i) setPending({ slot, direction: i > current ? 1 : -1 });
-            }} />)}
-          <button aria-label="Next campus photo" onClick={() => move(1)}>&rsaquo;</button>
-        </div>}
+          }}>{paused ? "Resume slideshow" : "Pause slideshow"}</button>
+          <div className="slide-controls" role="group" aria-label="School photos">
+            <button aria-label="Previous campus photo" onClick={() => move(-1)}>&lsaquo;</button>
+            {slides.map((slot, i) => <button key={slot} className="slide-dot" aria-label={`Campus photo ${i + 1}`}
+              aria-current={current === i} onClick={() => {
+                if (!pending && current !== i) setPending({ slot, direction: i > current ? 1 : -1 });
+              }} />)}
+            <button aria-label="Next campus photo" onClick={() => move(1)}>&rsaquo;</button>
+          </div>
+        </>}
       </div>
       {video && <dialog ref={dialogRef} className="hero-film-dialog" aria-labelledby="hero-film-title" onClose={() => {
         videoRef.current?.pause();

@@ -126,8 +126,11 @@ export function SiteHeader({ identity = schoolDisplay() }: { identity?: ReturnTy
     }}>
       <div className="utility-bar" ref={utilityRef} inert={utilityHidden || mobileOpen}>
         <div className="container utility-inner">
-          <a href={`mailto:${identity.email}`} className="utility-email"><Icon name="mail" />{identity.email}</a>
-          <a href={identity.phones[0].href} className="utility-phone"><Icon name="phone" />{identity.phones[0].display}</a>
+          <span className="utility-location"><Icon name="location" />{school.locality}</span>
+          <div className="utility-contacts">
+            <a href={`mailto:${identity.email}`} className="utility-email"><Icon name="mail" />{identity.email}</a>
+            <a href={identity.phones[0].href} className="utility-phone"><Icon name="phone" />{identity.phones[0].display}</a>
+          </div>
         </div>
       </div>
       <div className="container header-inner">

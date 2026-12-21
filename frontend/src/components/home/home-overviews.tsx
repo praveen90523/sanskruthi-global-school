@@ -1,4 +1,5 @@
 import { showDisclosure } from "@/config/navigation";
+import { schoolDisplay } from "@/lib/school-display";
 import Link from "next/link";
 import type { PublicContent } from "@/types/content";
 import type { ImageSlotId } from "@/data/media-slots";
@@ -16,22 +17,22 @@ const campusPreviews: readonly {
   title: string; description: string; href: string; cta: string;
   slot: ImageSlotId; id: string;
 }[] = [
-  { id: "infrastructure-preview", title: "Infrastructure", description: "Explore our digital classrooms, laboratories, library and residential facilities on a green campus.", href: "/infrastructure", cta: "Explore Infrastructure", slot: "infrastructure.campus" },
+  { id: "infrastructure-preview", title: "Infrastructure", description: "Explore our digital classrooms, laboratories and library on a green campus.", href: "/infrastructure", cta: "Explore Infrastructure", slot: "infrastructure.campus" },
   { id: "sports-preview", title: "Sports & Clubs", description: "From swimming and archery to Wushu, cricket and chess, discover sport and co-curricular learning.", href: "/sports-clubs", cta: "Discover Sports & Clubs", slot: "sports-clubs.introduction" },
   { id: "student-life-preview", title: "Student Life", description: "Science exhibitions, Kaushal Mela, celebrations and educational visits bring learning beyond the classroom.", href: "/student-life", cta: "Explore Student Life", slot: "student-life.introduction" },
+  { id: "residential-preview", title: "Residential Life", description: "Supervised accommodation, study hours, nutritious food and student care are part of residential life.", href: "/student-life#residential-life", cta: "Explore Residential Life", slot: "student-life.residential" },
 ];
 
 export function CampusPreviews({ content }: { content: PublicContent }) {
   return (
     <section className="home-campus-previews section-space" aria-labelledby="home-campus-title">
       <div className="home-campus-intro">
-        <SectionHeading id="home-campus-title">Life at Sanskruti</SectionHeading>
-        <p>Discover an environment where learning, creativity and personal growth come together.</p>
+        <SectionHeading id="home-campus-title">Campus Life</SectionHeading>
       </div>
       <div className="home-campus-grid">
         {campusPreviews.map(item => (
           <article className="home-campus-card" key={item.id} aria-labelledby={item.id}>
-            <SchoolImage slotId={item.slot} library={content.media} sizes="(min-width: 1200px) 740px, (min-width: 900px) 55vw, 92vw" />
+            <SchoolImage slotId={item.slot} library={content.media} sizes="(min-width: 1024px) 24vw, (min-width: 600px) 46vw, 92vw" />
             <div className="home-campus-copy">
               <h3 id={item.id}>{item.title}</h3>
               <p>{item.description}</p>
@@ -85,6 +86,7 @@ export function CommunityPreviews({ content, showAchievements = true, showGaller
 
 export function ParentResourcesPreview() {
   const resources = [
+    { title: "News & Events", icon: "calendar", href: "/news-events" },
     { title: "Academic calendar", icon: "calendar", href: "/parent-resources#calendar" },
     { title: "Circulars and documents", icon: "document", href: "/parent-resources#circular" },
     { title: "Fee information", icon: "book", href: "/parent-resources#fee-structure" },
@@ -92,7 +94,7 @@ export function ParentResourcesPreview() {
   ] as const;
   return <section className="home-parent-preview section-space" aria-labelledby="home-parent-title">
     <div className="home-parent-copy">
-      <SectionHeading id="home-parent-title">Parent Resources</SectionHeading>
+      <SectionHeading id="home-parent-title">Resources</SectionHeading>
       <p>Find approved academic calendars, circulars, fee information and school documents.</p>
       <ButtonLink href="/parent-resources" variant="outline">Explore Parent Resources</ButtonLink>
     </div>
@@ -100,6 +102,28 @@ export function ParentResourcesPreview() {
       {resources.map(resource => <li key={resource.title}><Link href={resource.href}><Icon name={resource.icon} />{resource.title}</Link></li>)}
     </ul>
   </section>;
+}
+
+export function ContactPreview({ content }: { content: PublicContent }) {
+  const identity = schoolDisplay(content.editorial?.settings?.[0]);
+  const phone = identity.phones[0];
+  return (
+    <section className="home-contact section-space" aria-labelledby="home-contact-title">
+      <div>
+        <SectionHeading id="home-contact-title">Contact Us</SectionHeading>
+        <address>
+          <a href={identity.googleMapsUrl}><Icon name="location" />{identity.campusAddress}</a>
+          <a href={phone.href}><Icon name="phone" />{phone.display}</a>
+          <a href={`mailto:${identity.email}`}><Icon name="mail" />{identity.email}</a>
+        </address>
+        <ButtonLink href="/contact#enquiry" variant="outline">Send Us an Enquiry</ButtonLink>
+      </div>
+      {identity.googleMapsEmbedUrl && (
+        <iframe src={identity.googleMapsEmbedUrl} title={`${identity.name} campus location`}
+          loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+      )}
+    </section>
+  );
 }
 
 export function PrincipalMessage({ content }: { content: PublicContent }) {
