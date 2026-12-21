@@ -16,8 +16,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 
 const activityTiles = [
   ...coCurricularActivities
-    .filter(({ title }) => title !== "Science Exhibitions")
-    .map(({ title, icon }) => ({ title, icon: title === "Yoga" ? "lotus" as const : icon })),
+    .filter(({ title }) => title !== "Science Exhibitions"),
   { title: "Workshops", icon: "document" },
 ] satisfies readonly { title: string; icon: IconName }[];
 

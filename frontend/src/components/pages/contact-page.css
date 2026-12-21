@@ -196,3 +196,7 @@
   .contact-map { height: 220px; }
   .contact-map-panel .button, .contact-campus-actions .button { width: 100%; }
 }
+@media (width < 360px) {
+  .contact-input > svg { left: 10px; }
+  .contact-input > :where(input, textarea) { padding-inline: 2.25rem .5rem; }
+}

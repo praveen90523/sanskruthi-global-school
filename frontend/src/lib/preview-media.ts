@@ -23,6 +23,13 @@ export function withPreviewImages(content: PublicContent): PublicContent {
       else slots[slot] = id;
     }
   }
+  const filmId = "preview/campus";
+  assets[filmId] = {
+    id: filmId, kind: "video", url: "/preview/campus.mp4", mimeType: "video/mp4",
+    label: "Campus photo tour",
+    transcript: "The school entrance, digital classroom, science laboratory, library, swimming pool and campus gardens.",
+  };
+  slots["home.hero.video"] ??= filmId;
   const albums = content.albums.length ? content.albums : gallery.map(([category, title, names]) => ({
     id: "sample-" + names[0].split("/")[1], category, title,
     assetIds: names.map(name => "preview/" + name),

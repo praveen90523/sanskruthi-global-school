@@ -46,11 +46,10 @@ export function HeroMedia({ library, children, actions }: {
   const touch = useRef<{ x: number; y: number } | null>(null);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
-  const running = count > 1 && !paused && !hover && !focus && !hidden && !filmOpen;
+  const running = count > 1 && !paused && !focus && !hidden && !filmOpen;
 
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -117,9 +116,7 @@ export function HeroMedia({ library, children, actions }: {
 
   return (
     <section className="home-hero" aria-labelledby="home-title"
-      onPointerEnter={event => { if (event.pointerType === "mouse") setHover(true); }}
-      onPointerLeave={() => setHover(false)}
-      onFocus={() => setFocus(true)}
+      onFocus={event => setFocus(event.target.matches(":focus-visible"))}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocus(false); }}
       onTouchStart={event => {
         const point = event.touches[0];
@@ -172,7 +169,10 @@ export function HeroMedia({ library, children, actions }: {
           </div>
         </div>
         {count > 1 && <div className="slide-controls" role="group" aria-label="School photos">
-          <button aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => setPaused(!paused)}>
+          <button aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => {
+            setFocus(false);
+            setPaused(!paused);
+          }}>
             <Icon name={paused ? "play" : "pause"} />
           </button>
           <button aria-label="Previous campus photo" onClick={() => move(-1)}>&lsaquo;</button>

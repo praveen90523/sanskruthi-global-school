@@ -1,3 +1,4 @@
+import { showDisclosure } from "@/config/navigation";
 import Link from "next/link";
 import { academicProgrammes, campusMaps, schoolSocialLinks } from "@/config/site";
 import { Brand } from "./brand";
@@ -12,7 +13,7 @@ const quickLinks = [
 ];
 const resources = [
   { href: "/news-events", label: "News & Events" }, { href: "/gallery", label: "Gallery" },
-  { href: "/parent-resources", label: "Parent Resources" }, { href: "/cbse-disclosure", label: "CBSE Disclosure" },
+  { href: "/parent-resources", label: "Parent Resources" }, ...(showDisclosure ? [{ href: "/cbse-disclosure", label: "CBSE Disclosure" }] : []),
 ];
 
 const socialPlatforms = [

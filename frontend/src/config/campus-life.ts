@@ -39,8 +39,8 @@ export const sportsProgrammes: readonly CampusPhotoCard[] = [
   { title: "Badminton", icon: "racket", slotId: "sports-clubs.badminton" },
 ];
 export const coCurricularActivities: readonly CampusFeature[] = [
-  { title: "Music", icon: "music" }, { title: "Dance", icon: "movement" },
-  { title: "Public Speaking", icon: "speaking" }, { title: "Yoga", icon: "movement" },
+  { title: "Music", icon: "music" }, { title: "Dance", icon: "dance" },
+  { title: "Public Speaking", icon: "speaking" }, { title: "Yoga", icon: "yoga" },
   { title: "Meditation", icon: "leaf" }, { title: "Science Exhibitions", icon: "flask" },
 ];
 export const residentialFeatures: readonly CampusFeature[] = [

@@ -1,3 +1,6 @@
+// Restore public disclosure links before the official launch.
+export const showDisclosure = false;
+
 export interface NavigationLink {
   label: string;
   href: string;
@@ -19,7 +22,7 @@ export const navigation: readonly NavigationItem[] = [
     { label: "News & Events", href: "/news-events" },
     { label: "Gallery", href: "/gallery" },
     { label: "Parent Resources", href: "/parent-resources" },
-    { label: "CBSE Disclosure", href: "/cbse-disclosure" },
+    ...(showDisclosure ? [{ label: "CBSE Disclosure", href: "/cbse-disclosure" }] : []),
   ] },
   { label: "Contact", href: "/contact" },
 ];

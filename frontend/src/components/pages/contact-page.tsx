@@ -41,10 +41,10 @@ function ContactInformation({ school }: { school: SchoolContact }) {
         <address>{school.campusAddress}</address><DirectionsLink school={school} />
       </ContactInfoItem>
       <ContactInfoItem icon="phone" title="School Office">
-        <ul>{school.phones.filter((phone, index, phones) => phones.findIndex(item => item.href === phone.href) === index)
+        <ul>{school.phones.filter((phone, index, phones) => phone.href !== school.principalPhone.href && phones.findIndex(item => item.href === phone.href) === index)
           .map(phone => <li key={phone.href}><a href={phone.href}>{phone.display}</a></li>)}</ul>
       </ContactInfoItem>
-      <ContactInfoItem icon="graduation" title="Principal & Admissions">
+      <ContactInfoItem icon="graduation" title="Admissions">
         <a href={school.principalPhone.href}>{school.principalPhone.display}</a>
       </ContactInfoItem>
       <ContactInfoItem icon="mail" title="Email Us">

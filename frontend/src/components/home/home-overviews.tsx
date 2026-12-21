@@ -1,3 +1,4 @@
+import { showDisclosure } from "@/config/navigation";
 import Link from "next/link";
 import type { PublicContent } from "@/types/content";
 import type { ImageSlotId } from "@/data/media-slots";
@@ -87,7 +88,7 @@ export function ParentResourcesPreview() {
     { title: "Academic calendar", icon: "calendar", href: "/parent-resources#calendar" },
     { title: "Circulars and documents", icon: "document", href: "/parent-resources#circular" },
     { title: "Fee information", icon: "book", href: "/parent-resources#fee-structure" },
-    { title: "CBSE Disclosure", icon: "shield", href: "/cbse-disclosure" },
+    ...(showDisclosure ? [{ title: "CBSE Disclosure", icon: "shield", href: "/cbse-disclosure" } as const] : []),
   ] as const;
   return <section className="home-parent-preview section-space" aria-labelledby="home-parent-title">
     <div className="home-parent-copy">
