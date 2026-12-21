@@ -88,8 +88,6 @@
 }
 .school-home .admission-process-link {display:inline-block;text-decoration:underline;text-underline-offset:4px;font-size:.9375rem;padding-block:6px}
 .public-site .school-home .home-parent-preview {padding:clamp(1rem,3vw,2rem)}
-.home-admissions-overview { margin-top: 16px; color: var(--teal-deep); }
-.home-admissions-overview .admission-process-link { padding-block: 12px; font-weight: 600; }
 .public-site .school-home .home-contact {display:grid;gap:1.5rem;align-items:center}
 .public-site .school-home .home-contact + .admissions-cta { margin-bottom: 0; }
 .home-contact address {margin-block:1rem;font-style:normal}
