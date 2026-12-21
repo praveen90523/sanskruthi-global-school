@@ -39,6 +39,8 @@ export function HeroMedia({ library, children, actions }: {
   const [active, setActive] = useState<PhotoSlot>(photoSlots[0]);
   const current = Math.max(0, slides.indexOf(active));
   const count = slides.length;
+  // Keep seven touch-sized dots around the active photo on narrow screens.
+  const firstMobileDot = Math.max(0, Math.min(current - 3, count - 7));
   const visible = slides[current] ?? photoSlots[0];
   const next = count > 1 ? slides[(current + 1) % count] : undefined;
   const [pending, setPending] = useState<{ slot: PhotoSlot; direction: number } | null>(null);
@@ -177,20 +179,24 @@ export function HeroMedia({ library, children, actions }: {
             </button>}
           </div>
         </div>
-        {count > 1 && <>
+        {count > 1 && <div className="slide-toolbar">
           <button type="button" className="slide-pause" onClick={() => {
             setFocus(false);
             setPaused(!paused);
-          }}>{paused ? "Resume slideshow" : "Pause slideshow"}</button>
+          }}>
+            <Icon name={paused ? "play" : "pause"} />
+            <span>{paused ? "Resume slideshow" : "Pause slideshow"}</span>
+          </button>
           <div className="slide-controls" role="group" aria-label="School photos">
             <button aria-label="Previous campus photo" onClick={() => move(-1)}>&lsaquo;</button>
             {slides.map((slot, i) => <button key={slot} className="slide-dot" aria-label={`Campus photo ${i + 1}`}
+              data-mobile-hidden={i < firstMobileDot || i >= firstMobileDot + 7 || undefined}
               aria-current={current === i} onClick={() => {
                 if (!pending && current !== i) setPending({ slot, direction: i > current ? 1 : -1 });
               }} />)}
             <button aria-label="Next campus photo" onClick={() => move(1)}>&rsaquo;</button>
           </div>
-        </>}
+        </div>}
       </div>
       {video && <dialog ref={dialogRef} className="hero-film-dialog" aria-labelledby="hero-film-title" onClose={() => {
         videoRef.current?.pause();

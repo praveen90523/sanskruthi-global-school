@@ -282,10 +282,8 @@ body:has(.public-site) {
 @media(max-width:800px){
  .slide-pause {bottom:50px}
 }
-@media(max-width:620px){
- .slide-pause {position:relative;display:block;bottom:auto;right:auto;margin:6px auto 0;background:transparent;text-decoration:underline;text-underline-offset:3px}
- .slide-controls {margin-top:2px}
-}
+.slide-toolbar { display: contents; }
+.slide-pause svg { display: none; }
 @media(max-width:359px){
  .highlights {grid-template-columns:repeat(2,minmax(0,1fr))}
  .highlights li:nth-child(odd) {border-left:0}
@@ -470,4 +468,99 @@ body:has(.public-site) {
   @media (prefers-reduced-motion: reduce) {
     .site-header .nav-disclosure svg { transition: none; }
   }
+}
+
+/* Keep the desktop header and hero geometry independent of phone layouts. */
+@media (max-width: 768px) {
+  .public-site .utility-inner {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding-block: 3px;
+    line-height: 1.35;
+    font-size: 12px;
+  }
+  .utility-contacts { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+  .utility-location, .utility-contacts { white-space: normal; }
+  .utility-contacts a { min-width: 0; overflow-wrap: anywhere; }
+  .public-site .utility-inner svg { flex: none; width: 14px; height: 14px; }
+  .public-site .site-header .header-inner { min-height: 66px; padding-block: 4px; }
+  .site-header .header-brand .school-logo { block-size: clamp(50px, 14vw, 60px); }
+
+  .public-site .school-home .hero-layout {
+    width: calc(100% - 2 * clamp(16px, 4.5vw, 20px));
+    padding-block: clamp(20px, 5.5vw, 30px) 40px;
+  }
+  .public-site .school-home .hero-layout:has(.slide-controls) { padding-bottom: 38px; }
+  .public-site #home-title { font-size: clamp(30px, 8.5vw, 36px); line-height: 1.12; }
+  .public-site .school-home .hero-content p {
+    font-size: clamp(14px, 3.75vw, 15px);
+    line-height: 1.4;
+    margin: 10px 0 0;
+  }
+  .public-site .school-home .hero-media::after {
+    background: linear-gradient(105deg, #002c38dc, #002c38ad 78%, #002c3880);
+  }
+  .public-site .school-home .hero-poster img { object-position: 54% center; }
+  .public-site .school-home .hero-actions { flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .public-site .school-home .hero-actions > * {
+    flex: 1 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 8px 10px;
+    gap: 5px;
+    font-size: clamp(13px, 3.5vw, 15px);
+    line-height: 1.25;
+    white-space: nowrap;
+    border-radius: 24px;
+  }
+  .hero-actions .hero-playback svg { width: 16px; height: 16px; }
+  .slide-toolbar {
+    display: flex;
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+    max-width: 100%;
+    margin: 12px auto 0;
+    border-radius: 24px;
+    background: #003b4a;
+  }
+  .slide-toolbar .slide-pause, .slide-toolbar .slide-controls button {
+    display: grid;
+    place-items: center;
+    position: static;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+  }
+  .slide-toolbar .slide-pause svg { display: block; width: 17px; height: 17px; stroke-width: 2.5; }
+  .slide-toolbar .slide-pause span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .slide-toolbar .slide-controls { margin: 0; min-width: 0; background: transparent; }
+  .slide-toolbar .slide-controls .slide-dot { width: 24px; }
+  .slide-toolbar .slide-controls [data-mobile-hidden] { display: none; }
+  .public-site .slide-toolbar button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+
+  .highlights { margin-top: -26px; padding-block: 13px; row-gap: 12px; grid-auto-rows: 1fr; }
+  .highlights li { padding-inline: 3px; gap: 5px; overflow-wrap: normal; text-wrap: balance; font-size: clamp(12px, 3.2vw, 14px); }
+  .highlights svg { width: 28px; height: 28px; }
+  .highlights li:nth-child(3n+1) { border-left: 0; }
+  .public-site .school-home .section-space { margin-top: 24px; }
+  .school-home .home-campus-intro, .school-home .home-community-section > .section-heading { margin-bottom: 14px; }
+  .school-home .home-campus-copy { gap: 6px; padding: 14px; }
+  .school-home .home-campus-copy p { font-size: 14px; }
+  .public-site .school-home .home-contact { gap: 16px; }
+  .school-home .home-contact address a { min-height: 44px; }
+}
+@media (max-width: 599px) {
+  .school-home .home-gallery-preview { grid-template-columns: minmax(0, 1fr); }
+  .school-home .home-gallery-preview .home-album-card { display: grid; grid-template-columns: 42% 1fr; align-items: center; }
+  .school-home .home-gallery-preview .home-album-card .media-frame { height: 100%; min-height: 100px; aspect-ratio: auto; }
+  .school-home .home-gallery-preview .home-album-card > div:last-child { padding: 12px; }
+  .school-home .home-campus-card > .media-frame { aspect-ratio: 2.1; }
+  .public-site .school-home .about-preview { gap: 16px; }
+  .public-site .school-home .admissions-cta { padding: 18px 16px; gap: 12px; }
+  .public-site .school-home .admissions-cta .cta-icon { display: none; }
+}
+@media (max-width: 359px) {
+  .highlights li:nth-child(even) { border-left: 1px solid #b4d9dd; }
 }

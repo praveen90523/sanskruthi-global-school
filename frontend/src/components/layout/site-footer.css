@@ -159,8 +159,13 @@
   .site-footer .footer-bottom-inner { flex-direction: column; align-items: flex-start; gap: .375rem; }
 }
 
-@media (width < 360px) {
-  .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
+@media (width < 640px) {
+  .site-footer .footer-grid { gap: 18px 12px; padding-block: 24px; }
+  .site-footer .footer-grid h2 { margin-bottom: 8px; }
+  .site-footer .footer-grid nav:last-of-type { grid-column: 1 / -1; }
+  .site-footer .footer-grid nav:last-of-type ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .site-footer .footer-brand > p, .site-footer .footer-social { margin-top: 12px; }
+  .site-footer address { gap: 8px; }
 }
 
 @media (pointer: coarse) {
