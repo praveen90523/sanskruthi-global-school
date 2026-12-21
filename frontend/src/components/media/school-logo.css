@@ -1,0 +1,35 @@
+﻿.school-logo {
+  display: block;
+  flex: none;
+  inline-size: auto;
+  block-size: 3.25rem;
+  object-fit: contain;
+}
+
+.site-header .header-brand { color: var(--color-primary); }
+.site-header .header-brand .brand-name {
+  font-family: var(--font-heading);
+  font-size: clamp(.875rem, 1.45vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+.site-header .header-brand .brand-caption { font-family: var(--font-body); color: var(--color-text-muted); }
+.header-brand .school-logo { block-size: 50px; }
+@media (width >= 768px) {
+  .header-brand .school-logo { block-size: 60px; }
+}
+@media (width >= 1200px) {
+  .site-header .header-inner { min-block-size: 84px; }
+  .header-brand .school-logo { block-size: 68px; }
+  .site-header .header-brand .brand-name { white-space: nowrap; }
+}
+@media (width >= 1440px) {
+  .site-header .header-inner { min-block-size: 92px; }
+  .header-brand .school-logo { block-size: 80px; }
+}
+
+@media (1200px <= width < 1280px) {
+  .site-header .header-inner { gap: .75rem; }
+  .header-inner > .header-brand { flex-shrink: 1; min-inline-size: 0; }
+  .site-header .header-brand .brand-name { white-space: normal; }
+}

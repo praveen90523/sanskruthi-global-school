@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS academic_streams (
+  name VARCHAR(32) PRIMARY KEY,
+  sort_order INT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS subjects (
+  name VARCHAR(80) PRIMARY KEY
+);
+CREATE TABLE IF NOT EXISTS stream_subjects (
+  stream VARCHAR(32) NOT NULL,
+  subject VARCHAR(80) NOT NULL,
+  sort_order INT NOT NULL,
+  PRIMARY KEY (stream, subject),
+  FOREIGN KEY (stream) REFERENCES academic_streams(name) ON DELETE CASCADE,
+  FOREIGN KEY (subject) REFERENCES subjects(name) ON DELETE RESTRICT
+);
+CREATE TABLE IF NOT EXISTS gallery_categories (
+  id CHAR(36) PRIMARY KEY,
+  title VARCHAR(100) NOT NULL UNIQUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

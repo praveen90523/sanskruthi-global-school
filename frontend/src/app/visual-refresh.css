@@ -1,0 +1,76 @@
+/* Presentation only: approved copy, routes, media slots and data are unchanged. */
+body { color: var(--ink-body); line-height: 1.6; }
+h1, h2, h3, .page-hero-title { font-weight: 700; letter-spacing: -.025em; }
+.button { font-family: var(--font-heading); font-weight: 600; border-width: 1.5px; transition: background-color 240ms, box-shadow 240ms, transform 240ms; }
+.button--primary { color: white; background: var(--teal); }
+.button--primary:hover { background: var(--teal-deep); }
+.button--outline { color: var(--teal-deep); border-color: var(--teal-accent); }
+.button--gold { color: var(--ink); background: var(--yellow); }
+.button--gold:hover { background: #ffcf40; }
+.utility-bar { color: white; background: var(--navy); }
+/* Slide the sticky header without changing the document's scroll geometry. */
+.site-header[data-utility-hidden="true"] { translate: 0 calc(-1 * var(--utility-bar-height, 0px)); }
+.site-header[data-utility-hidden="true"] .utility-bar { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { transition: translate 275ms ease; }
+  .utility-bar { transition: opacity 275ms ease; }
+}
+.utility-phone { display: inline-flex; align-items: center; gap: .4rem; }
+.utility-phone svg { width: 16px; height: 16px; }
+.utility-inner { min-height: 34px; gap: .35rem 1.2rem; }
+.brand-name { font-weight: 700; letter-spacing: -.035em; }
+.header-inner { min-height: 76px; }
+.nav-link { font-weight: 600; }
+.nav-link:hover, .nav-link[aria-current="page"], .nav-link.is-active, .nav-disclosure[aria-expanded="true"] { color: var(--ink); background: var(--pill); }
+.section-heading::after { background: var(--underline); }
+.section-space { margin-block: 4rem; }
+.interior-content { padding-block: 3.5rem 4rem; }
+.interior-section { margin-bottom: 4rem; }
+.section-heading { font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
+.page-hero { background: var(--gradient-primary); }
+.page-hero-copy { display: grid; align-content: center; min-block-size: clamp(13.75rem, 19vw, 20rem); }
+.page-hero::before { background: linear-gradient(90deg, rgb(4 33 61 / 97%), rgb(6 43 79 / 82%) 55%, rgb(6 94 104 / 45%)); }
+.page-hero-title { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+.page-hero-title { padding-top: 0; }
+.page-hero-title::before { display: none; }
+.page-hero-title::after { content: ""; display: block; width: 48px; height: 4px; margin-top: .75rem; border-radius: 2px; background: var(--yellow); }
+.feature-card, .purpose-card, .leadership-card, .academic-stage, .campus-photo-card, .resource-card { border-color: var(--border); box-shadow: var(--shadow-card); }
+.media-card, .leadership-card, .academic-stage, .campus-photo-card, .resource-card { border-radius: var(--radius-card); }
+.feature-card, .resource-panel, .purpose-card { background: var(--tint); }
+.feature-card > svg { padding: 5px; width: 42px; height: 42px; border-radius: 12px; color: var(--teal-accent); background: var(--tint-icon); }
+.media-card, .campus-photo-card, .academic-stage, .resource-card { transition: transform 240ms, box-shadow 240ms; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .media-card:hover, .campus-photo-card:hover, .academic-stage:hover, .resource-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(0 98 105 / 12%); }
+}
+.academic-stage:nth-child(1), .media-card:nth-child(1) { background: var(--programme-pre-primary); }
+.academic-stage:nth-child(2), .media-card:nth-child(2) { background: var(--programme-primary); }
+.academic-stage:nth-child(3), .media-card:nth-child(3) { background: var(--programme-middle); }
+.academic-stage:nth-child(4), .media-card:nth-child(4) { background: var(--programme-secondary); }
+.academic-stage:nth-child(5), .media-card:nth-child(5) { background: var(--programme-senior); }
+.stream-card:nth-child(2) { background: var(--programme-bipc); }
+.admissions-cta { background: var(--gradient-primary); color: white; border-radius: var(--radius-card); }
+.admissions-cta p { color: #e8f2f7; }
+.admissions-cta .cta-icon { border-color: rgb(255 255 255 / 28%); color: var(--yellow); }
+.resource-filters button[aria-pressed=true], .resource-pagination [aria-current=page] { background: var(--teal-deep); }
+:is(.utility-bar, .page-hero, .home-hero, .admissions-cta, .site-footer) :focus-visible { outline-color: var(--yellow); }
+@media (width < 900px) {
+  .utility-inner { justify-content: center; flex-wrap: wrap; padding-block: .35rem; font-size: .75rem; }
+  .utility-identity { justify-content: center; flex-wrap: wrap; gap: .2rem .7rem; }
+  .utility-identity span + span { padding-inline-start: .7rem; }
+  .utility-email { margin-left: 0; }
+}
+@media (max-width:599px) {
+  .page-hero-copy { min-block-size: 10rem; }
+  .header-inner { min-height: 66px; gap: .5rem; }
+  .utility-inner svg { width: 13px; height: 13px; }
+  .utility-identity span + span { border: 0; padding: 0; }
+  .section-space { margin-block: 2.5rem; }
+  .interior-content { padding-block: 2.5rem; }
+  .interior-section { margin-bottom: 2.5rem; }
+  .page-hero-title { font-size: clamp(2rem, 8.8vw, 2.5rem); overflow-wrap: anywhere; }
+  .brand-name { font-size: 1rem; max-width: 210px; }
+  .brand-caption { font-size: .6875rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .button, .media-card, .campus-photo-card, .academic-stage, .resource-card { transition: none; transform: none; }
+}

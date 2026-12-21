@@ -1,0 +1,52 @@
+/* The reference layout is protected from 1024px through 1440px. */
+@media (width < 1024px) {
+  .header-inner .brand { min-inline-size: 0; flex-shrink: 1; }
+  .brand-copy { min-inline-size: 0; }
+  .page-hero-title { overflow-wrap: anywhere; }
+  .form-grid > *, .enquiry-section > * { min-inline-size: 0; }
+  .enquiry-section :is(input, textarea, select) { min-inline-size: 0; max-inline-size: 100%; }
+  .enquiry-section :is(.admission-field-error, .contact-field-error) { overflow-wrap: anywhere; }
+  .admission-select-menu { max-inline-size: calc(100vw - 2rem); }
+  .admission-select-menu .admission-select-options { max-height: min(220px, var(--radix-select-content-available-height, 220px)); }
+  .admission-select-menu [role="option"] { min-block-size: 44px; white-space: normal; }
+  .gallery-dialog .media-frame { height: min(60dvh, 650px); }
+  .document-links li > span:first-child { overflow-wrap: anywhere; }
+}
+
+@media (640px <= width < 1024px) {
+  .container { width: calc(100% - clamp(3rem, 7vw, 4rem)); }
+  .page-hero-title { font-size: clamp(2.15rem, 4.2vw, 2.5rem); }
+  .section-heading { font-size: clamp(1.625rem, 3vw, 1.875rem); }
+}
+
+@media (width < 640px) {
+  .container { width: calc(100% - 2rem); }
+  .page-hero .page-hero-title { font-size: clamp(1.75rem, 7.5vw, 2rem); }
+  .section-heading { font-size: clamp(1.375rem, 5.5vw, 1.625rem); }
+  .section-topline .button, .contact-actions a { min-block-size: 44px; }
+  .enquiry-section :is(input, textarea, select, [role="combobox"]) { font-size: 1rem; }
+  .resource-filters button { flex: 1 1 40%; }
+  .lightbox-controls { flex-wrap: wrap; }
+}
+
+@media (width < 375px) {
+  .school-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .school-facts { overflow-wrap: anywhere; }
+  .admissions-cta { padding: 1rem; }
+}
+
+@media (width > 1440px) {
+  :root { --content-width: 1320px; }
+  .section-heading { font-size: clamp(2rem, 2.2vw, 2.25rem); }
+  .page-hero-title { font-size: clamp(2.75rem, 3vw, 3.25rem); }
+  .interior-copy p, .section-topline p { max-inline-size: 70ch; }
+  .resource-page .post-body { max-inline-size: 62rem; }
+}
+
+@media (width >= 1920px) {
+  :root { --content-width: 1400px; }
+}
+
+@media (width >= 2560px) {
+  :root { --content-width: 1440px; }
+}

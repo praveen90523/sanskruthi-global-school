@@ -1,0 +1,132 @@
+/* Campus-page additions preserve the four completed page layouts. */
+.campus-page .campus-intro { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 2rem; }
+.campus-page .campus-intro > *, .campus-highlights > *, .sport-group > *, .co-curricular-layout > *, .student-life-grid > *, .residential-intro > * { min-width: 0; }
+.campus-intro-image { width: 100%; aspect-ratio: 16 / 7; }
+.school-video { margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--programme-pre-primary); box-shadow: var(--shadow-card); }
+.school-video > .media-frame { width: 100%; aspect-ratio: 16 / 7; border-radius: 0; }
+.school-video > video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--footer-bottom); }
+.school-video figcaption { padding: .9rem 1rem; color: var(--ink-body); font-size: .875rem; }
+.school-video .video-placeholder-caption { display: flex; align-items: center; gap: .8rem; border-top: 1px solid var(--border); }
+.video-placeholder-caption > svg { width: 30px; height: 30px; color: var(--brand-teal-dark); }
+.video-placeholder-caption strong, .video-placeholder-caption span { display: block; }
+.video-placeholder-caption strong { margin-bottom: .15rem; color: var(--brand-navy); font-size: 1rem; }
+.video-transcript { margin: 0 1rem 1rem; }
+.video-transcript summary { cursor: pointer; font-weight: 600; color: var(--brand-teal-dark); }
+.video-transcript p { margin-top: .6rem; white-space: pre-line; }
+.campus-essentials { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 1.25rem .5rem; border-radius: 16px; background: var(--surface-teal); }
+.campus-essentials .feature-card { justify-content: flex-start; padding: .5rem .75rem; border: 0; border-radius: 0; background: none; }
+.campus-essentials .feature-card + .feature-card { border-left: 1px solid var(--pill); }
+.campus-essentials .feature-card h3 { font-size: .9375rem; }
+.campus-photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.campus-photo-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(135deg, white, var(--surface-teal)); box-shadow: var(--shadow-card); }
+.campus-photo-card > .media-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 0; }
+.campus-photo-card .media-placeholder { border: 0; border-bottom: 1px solid var(--border); }
+.campus-photo-copy { display: flex; align-items: flex-start; gap: .7rem; padding: 1.15rem 1rem; }
+.campus-photo-copy > svg { width: 28px; height: 28px; color: var(--brand-teal-dark); }
+.campus-photo-copy h3 { font-size: 1.1rem; line-height: 1.3; }
+.campus-photo-copy p { margin-top: .5rem; color: var(--ink-body); font-size: .9375rem; line-height: 1.45; }
+.campus-highlights { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 2rem; }
+.campus-highlight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.campus-highlight-grid .feature-card { padding: 1.15rem .75rem; }
+.campus-highlight-grid .feature-card h3 { font-size: 1rem; }
+.campus-glance > .media-frame { width: 100%; aspect-ratio: 16 / 8; }
+.campus-glance > p { margin-block: 1rem; color: var(--ink-body); }
+.sport-group-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.sport-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(125deg, var(--bg), var(--tint-icon)); }
+.sport-group h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; }
+.sport-group h2 > svg { width: 28px; height: 28px; color: var(--brand-teal); }
+.sport-group .tick-list { gap: .5rem; margin-top: 1rem; }
+.sport-group .button { margin-top: 1rem; padding-inline: .9rem; font-size: .875rem; }
+.sport-group > .media-frame { width: 100%; aspect-ratio: 1 / 1; }
+.co-curricular-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 2rem; }
+.activity-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; }
+.activity-tiles .feature-card { justify-content: flex-start; padding: 1.1rem .45rem; }
+.activity-tiles .feature-card h3 { font-size: .875rem; }
+.campus-note { padding: 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(135deg, var(--programme-pre-primary), var(--programme-middle)); }
+.campus-note h3 { display: flex; align-items: center; gap: .7rem; font-size: 1.35rem; }
+.campus-note h3 > svg { width: 32px; height: 32px; color: var(--brand-teal); }
+.campus-note .button { margin-top: 1.5rem; }
+.student-section-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; }
+.student-section-nav a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .85rem; padding: 1.3rem .75rem; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(135deg, white, var(--surface-teal)); text-align: center; font-weight: 700; line-height: 1.3; }
+.student-section-nav svg { width: 36px; height: 36px; color: var(--brand-teal); }
+.student-section-nav a:hover { background: var(--programme-middle); text-decoration: underline; text-underline-offset: 4px; }
+.student-life-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.student-life-grid > section { padding-left: 1.5rem; border-left: 1px solid var(--border); }
+.student-life-grid > section:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
+.student-life-grid .section-heading { font-size: 1.65rem; }
+.student-life-grid > section > p { margin-bottom: 1.1rem; color: var(--ink-body); }
+.student-life-grid .media-frame { width: 100%; aspect-ratio: 16 / 9; }
+.residential-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 2rem; }
+.residential-intro > .media-frame { width: 100%; aspect-ratio: 16 / 7; }
+.residential-intro .text-link { display: inline-block; margin-top: 1.2rem; }
+.residential-features { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; margin-top: 1.5rem; }
+.residential-features .feature-card { padding: 1.2rem .75rem; }
+.residential-features .feature-card h3 { font-size: 1rem; }
+.collection-empty { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(125deg, var(--tint), var(--bg)); }
+.collection-empty-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 52px; width: 52px; height: 52px; border-radius: 14px; background: var(--programme-middle); color: var(--brand-teal-dark); }
+.collection-empty-icon svg { width: 28px; height: 28px; }
+.collection-empty > div { min-width: 0; }
+.collection-empty h3 { margin-bottom: .45rem; font-size: 1.15rem; }
+.collection-empty p { color: var(--ink-body); font-size: .9375rem; }
+.collection-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.collection-grid--compact { grid-template-columns: 1fr; }
+.collection-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-teal); }
+.collection-card .media-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 0; }
+.collection-card-copy { padding: 1.25rem; overflow-wrap: anywhere; }
+.collection-card-copy h3 { margin-bottom: .6rem; font-size: 1.2rem; }
+.collection-card-copy p { color: var(--ink-body); }
+.collection-card-copy time { display: block; margin-top: .75rem; color: var(--ink-body); font-size: .875rem; }
+
+@media (max-width: 1199px) {
+  .campus-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campus-essentials { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 0; }
+  .campus-essentials .feature-card:nth-child(5) { border-left: 0; }
+  .campus-highlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sport-group { grid-template-columns: minmax(0, 1fr); }
+  .sport-group > .media-frame { aspect-ratio: 16 / 8; }
+  .co-curricular-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.5rem; }
+  .activity-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .student-section-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .student-life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .student-life-grid > section:nth-child(n) { padding-left: 0; border-left: 0; }
+  .student-life-grid > section:nth-child(even) { padding-left: 1.5rem; border-left: 1px solid var(--border); }
+  .residential-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .campus-page .campus-intro, .campus-highlights, .residential-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .campus-intro-image, .school-video > .media-frame, .residential-intro > .media-frame { aspect-ratio: 16 / 8; }
+  .campus-highlight-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .co-curricular-layout { grid-template-columns: 1fr; }
+  .activity-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collection-grid--compact { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  .campus-essentials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campus-essentials .feature-card:nth-child(odd) { border-left: 0; }
+  .campus-essentials .feature-card:last-child { grid-column: 1 / -1; }
+  .campus-photo-grid { grid-template-columns: 1fr; }
+  .campus-photo-grid.sports-programme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .sports-programme-grid .media-placeholder-content { padding: .6rem; }
+  .sports-programme-grid .media-placeholder-content > svg { width: 24px; height: 24px; }
+  .sports-programme-grid .media-placeholder-content > span { font-size: .875rem; }
+  .sports-programme-grid .campus-photo-copy { gap: .5rem; padding: 1rem .7rem; }
+  .sports-programme-grid .campus-photo-copy > svg { width: 23px; height: 23px; }
+  .sports-programme-grid h3 { font-size: 1rem; }
+  .campus-highlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sport-group-grid { grid-template-columns: 1fr; }
+  .sport-group { padding: 1.25rem; }
+  .activity-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .activity-tiles .feature-card h3 { font-size: .9375rem; }
+  .student-section-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-section-nav a { padding: 1.1rem .6rem; font-size: .9375rem; }
+  .student-life-grid { grid-template-columns: 1fr; }
+  .student-life-grid > section:nth-child(n) { padding-left: 0; border-left: 0; }
+  .student-life-grid .section-heading { font-size: 1.8rem; }
+  .residential-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .collection-empty { padding: 1.25rem; align-items: flex-start; }
+  .collection-empty-icon { flex-basis: 40px; width: 40px; height: 40px; }
+  .collection-empty-icon svg { width: 24px; height: 24px; }
+  .collection-grid { grid-template-columns: 1fr; }
+  .school-video figcaption { padding: .9rem; }
+}

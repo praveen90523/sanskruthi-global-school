@@ -1,0 +1,212 @@
+﻿.admission-enquiry {
+  --admission-icon-bg: var(--color-surface-alt);
+  --admission-panel-padding: clamp(1.5rem, 2.25vw, 2rem);
+  --admission-field-gap: .4375rem;
+  --admission-field-inset: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  /* The page already reserves the sticky header height through scroll-padding. */
+  scroll-margin-top: 1.5rem;
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.admission-enquiry-info {
+  --admission-info-surface: var(--surface-dark, #243b55);
+  --admission-info-text: var(--text-on-dark, #fff);
+  --admission-info-muted: var(--muted-on-dark, #dce4ee);
+  --admission-info-accent: var(--color-accent, #d9a338);
+  --admission-info-divider: var(--border-on-dark, rgb(255 255 255 / 20%));
+  padding: var(--admission-panel-padding);
+  color: var(--admission-info-text);
+  background: var(--admission-info-surface);
+}
+.admission-enquiry-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+.admission-enquiry-identity > .school-logo {
+  block-size: 3rem;
+  padding: .2rem;
+  border-radius: 6px;
+  background: var(--color-surface, #fff);
+}
+.admission-enquiry-year {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--admission-info-accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.admission-enquiry-year svg { width: 20px; height: 20px; }
+.admission-enquiry-info h2 {
+  max-inline-size: 18ch;
+  color: var(--admission-info-text);
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+  text-wrap: balance;
+}
+.admission-enquiry-info h2::after {
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin: .75rem 0 1rem;
+  border-radius: 2px;
+  background: var(--admission-info-accent);
+  content: "";
+}
+.admission-enquiry-info #enquiry-status { max-width: 40ch; color: var(--admission-info-muted); line-height: 1.7; }
+.admission-enquiry-highlights { display: grid; gap: .875rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+.admission-enquiry-highlights li { display: flex; align-items: center; gap: .75rem; font-size: .9375rem; font-weight: 650; }
+.admission-enquiry-highlights li > span,
+.admission-enquiry-form-heading > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--teal);
+  background: var(--admission-icon-bg);
+}
+
+.admission-enquiry-highlights li > span {
+  color: var(--admission-info-accent);
+  background: color-mix(in srgb, var(--admission-info-text) 8%, var(--admission-info-surface));
+}
+
+.admission-enquiry-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .125rem 1rem;
+  margin-top: 1.5rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--admission-info-divider);
+}
+.admission-enquiry-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5625rem;
+  min-width: 0;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--admission-info-text);
+}
+.admission-enquiry-contact span { min-width: 0; }
+.admission-enquiry-contact svg { width: 18px; height: 18px; flex: none; color: var(--admission-info-accent); }
+.admission-enquiry-info :focus-visible { outline-color: var(--admission-info-accent); }
+.admission-enquiry-contact a:hover { color: var(--admission-info-accent); text-decoration: underline; text-underline-offset: .2em; }
+
+.admission-enquiry-form { min-width: 0; padding: var(--admission-panel-padding); background-color: var(--color-surface, #fff); color: var(--color-text, #1c2733); }
+.admission-enquiry-form-heading { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.375rem; }
+.admission-enquiry-form-heading > span { width: 56px; height: 56px; }
+.admission-enquiry-form-heading h3 { font-size: clamp(1.75rem, 2.25vw, 2rem); color: var(--color-primary); font-weight: 700; }
+.admission-enquiry-form-heading p { margin-top: .4rem; color: var(--color-text-muted); font-size: .9375rem; }
+
+.admission-enquiry-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+.admission-enquiry-fields > div { min-width: 0; }
+.admission-enquiry-wide { grid-column: 1 / -1; }
+.admission-enquiry-fields label:not([hidden]) { display: block; color: var(--ink); font-size: .875rem; font-weight: 600; }
+.admission-enquiry-fields :where(input, select, textarea, .admission-enquiry-select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: .625rem var(--admission-field-inset);
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: .9375rem;
+}
+.admission-enquiry-fields :is(input, textarea)::placeholder,
+.admission-enquiry-select[data-placeholder] { color: var(--color-text-muted); opacity: 1; }
+.admission-enquiry-select { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.admission-enquiry-select svg { width: 17px; height: 17px; color: var(--teal); }
+.admission-enquiry-fields :where(input, select, textarea, .admission-enquiry-select):focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+.admission-enquiry .admission-enquiry-fields [aria-invalid="true"] { border-color: var(--red); }
+.admission-enquiry-fields label + :is(.admission-enquiry-input, select, .admission-enquiry-select) { margin-top: var(--admission-field-gap); }
+.admission-enquiry-input { position: relative; }
+.admission-enquiry-input > :is(input, textarea) { display: block; }
+.admission-enquiry-input > svg {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: var(--admission-field-inset);
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--teal);
+  pointer-events: none;
+}
+.admission-enquiry .admission-enquiry-input :is(input, textarea) { padding-inline-start: 2.875rem; }
+.admission-enquiry .admission-enquiry-input textarea { min-height: 110px; padding-block-start: .9375rem; resize: vertical; }
+.admission-enquiry-message > svg { inset-block-start: 1rem; transform: none; }
+
+.admission-enquiry .admission-field-error { margin-top: .35rem; color: var(--red); font-size: .875rem; overflow-wrap: anywhere; }
+.admission-enquiry-success { display: flex; gap: .75rem; margin-top: 1rem; padding: 1rem; border-radius: 10px; background: #ecfdf3; color: #166534; }
+.admission-enquiry-success p { margin: .4rem 0 0; }
+.admission-enquiry-availability {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+  font-size: .9375rem;
+}
+.admission-enquiry-availability svg { width: 18px; height: 18px; flex: none; margin-top: .15rem; }
+
+.admission-enquiry-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 1.5rem;
+  padding: .55rem 1rem;
+  border-radius: 10px;
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+  font-weight: 600;
+}
+.admission-enquiry-button:hover:enabled { background: var(--surface-dark-subtle); }
+.admission-enquiry-button:disabled { background: var(--color-surface-alt); color: var(--ink-body); box-shadow: inset 0 0 0 1px var(--color-border); cursor: not-allowed; }
+.admission-enquiry-privacy { display: flex; align-items: flex-start; gap: .5rem; margin-top: .75rem; color: var(--ink-body); font-size: .875rem; }
+.admission-enquiry-privacy svg { width: 17px; height: 17px; margin-top: .15rem; color: var(--teal); }
+@media (prefers-reduced-motion: no-preference) {
+  .admission-enquiry-button { transition: background-color 220ms; }
+  .admission-enquiry-button svg { transition: transform 220ms; }
+  .admission-enquiry-button:hover:enabled svg { transform: translateX(3px); }
+}
+@media (width < 900px) {
+  .admission-enquiry { grid-template-columns: minmax(0, 1fr); }
+}
+@media (width < 640px) {
+  .admission-enquiry { --admission-panel-padding: 1.25rem; }
+  .admission-enquiry-fields { grid-template-columns: minmax(0, 1fr); }
+  .admission-enquiry-fields :where(input, select, textarea, .admission-enquiry-select) { font-size: 1rem; }
+  .admission-enquiry-contact { align-items: flex-start; flex-direction: column; }
+  .admission-enquiry-form-heading { gap: .75rem; }
+  .admission-enquiry-form-heading h3 { font-size: 1.45rem; }
+  .admission-enquiry-form-heading > span { width: 44px; height: 44px; }
+}

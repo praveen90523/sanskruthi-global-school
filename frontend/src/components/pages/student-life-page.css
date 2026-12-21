@@ -1,0 +1,162 @@
+.student-life-cards,
+.student-life-updates {
+  --student-navy: var(--ink);
+  --student-teal: var(--color-primary);
+  --student-gold: var(--color-accent);
+  --student-border: var(--border);
+  --student-tint: var(--color-surface-alt);
+  --student-copy: var(--ink-body);
+}
+
+.student-life-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 3vw, 2.5rem);
+}
+
+.student-life-cards .student-life-card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: .875rem;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--student-border);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.student-life-cards .student-life-card,
+.student-life-updates {
+  scroll-margin-top: 10rem;
+}
+
+.student-life-cards .section-heading,
+.student-life-updates .section-heading {
+  color: var(--student-navy);
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-weight: 700;
+}
+
+.student-life-cards .section-heading { margin-bottom: 0; }
+.student-life-cards .section-heading::after,
+.student-life-updates .section-heading::after {
+  width: 40px;
+  height: 3px;
+  background: var(--student-gold);
+}
+
+.student-life-card > p,
+.student-life-note p,
+.student-life-updates-empty p {
+  color: var(--student-copy);
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+
+.student-life-card > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.student-life-records { grid-row: 3 / span 2; align-self: start; }
+
+.student-life-tiles {
+  display: grid;
+  align-self: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: .5rem;
+}
+
+.student-life-tiles,
+.student-life-values { padding: 0; list-style: none; }
+
+.student-life-tiles li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem .25rem;
+  border: 1px solid var(--student-border);
+  border-radius: 12px;
+  color: var(--student-navy);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.student-life-cards .student-life-icon,
+.student-life-updates .student-life-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--student-tint);
+  color: var(--student-teal);
+}
+
+.student-life-tiles .student-life-icon svg,
+.student-life-values svg { width: 1.125rem; height: 1.125rem; }
+
+.student-life-values {
+  display: grid;
+  align-self: start;
+  gap: .75rem;
+  padding: .875rem;
+  border-radius: 12px;
+  background: var(--student-tint);
+  color: var(--student-copy);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.student-life-values li { display: flex; align-items: flex-start; gap: .5rem; }
+.student-life-values svg { flex: none; margin-top: .15rem; color: var(--student-teal); }
+
+.student-life-note {
+  grid-row: 4;
+  padding: .875rem;
+  border-radius: 12px;
+  background: var(--student-tint);
+}
+
+.student-life-note--recognition { background: var(--color-accent-soft); }
+.student-life-note h3,
+.student-life-updates-empty h3 {
+  margin-bottom: .25rem;
+  color: var(--student-navy);
+  font-size: .9375rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.student-life-note p { font-size: .875rem; }
+
+.student-life-updates-empty {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  padding: 1rem;
+  border: 1px solid var(--student-border);
+  border-radius: 14px;
+}
+
+.student-life-updates .student-life-icon { width: 2.75rem; }
+
+@media (width < 1000px) {
+  .student-life-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width < 640px) {
+  .student-life-cards { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .student-life-cards .student-life-card { grid-row: auto; grid-template-rows: auto; }
+  .student-life-cards .student-life-note,
+  .student-life-cards .student-life-records { grid-row: auto; }
+}

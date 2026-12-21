@@ -1,0 +1,29 @@
+import { previewImages } from "@/data/preview-images";
+import type { PublicContent, GalleryAlbum } from "@/types/content";
+
+const gallery: [GalleryAlbum["category"], string, string[]][] = [
+  ["campus", "Campus life", ["gallery/assembly", "about/entrance"]],
+  ["academics", "Academics", ["gallery/robotics", "gallery/learning"]],
+  ["sports", "Sports", ["gallery/basketball", "gallery/football"]],
+  ["activities", "Cultural activities", ["gallery/dance"]],
+  ["academics", "Science activities", ["gallery/science"]],
+  ["sports", "Swimming", ["gallery/swimming"]],
+  ["events", "National celebrations", ["student-life/flags"]],
+];
+
+export function withPreviewImages(content: PublicContent): PublicContent {
+  if (process.env.NODE_ENV !== "development") return content;
+  const assets = { ...content.media.assets };
+  const slots = { ...content.media.slots };
+  for (const { name, width, height, alt, slots: placements } of previewImages) {
+    const id = "preview/" + name;
+    assets[id] = { id, kind: "image", alt: "Reference preview: " + alt, width, height, url: "/" + id + ".webp" };
+    for (const slot of placements) slots[slot] ??= id;
+  }
+  const albums = content.albums.length ? content.albums : gallery.map(([category, title, names]) => ({
+    id: "sample-" + names[0].split("/")[1], category, title,
+    assetIds: names.map(name => "preview/" + name),
+    coverAssetId: "preview/" + names[0],
+  }));
+  return { ...content, media: { assets, slots }, albums };
+}

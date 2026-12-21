@@ -1,0 +1,49 @@
+# Dependencies and local tool caches
+node_modules/
+.cache/
+.npm/
+
+# Build outputs and generated files
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files: only documented templates are tracked
+.env*
+!.env.example
+
+# User uploads, private exports, backups and database dumps
+uploads/
+media/
+!/frontend/src/components/media/
+storage/
+exports/
+backups/
+*.sql
+*.sql.gz
+*.dump
+!backend/database/schema.sql
+!backend/database/migrations/*.sql
+!backend/database/seeds/*.sql
+
+# Local logs, credentials and editor/OS state
+*.log
+*.pem
+*.key
+.aws/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Host-specific deployment state
+.vercel/
+
+# Local admin login handoff
+/admin.md

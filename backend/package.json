@@ -1,0 +1,53 @@
+{
+  "name": "sanskruthi-global-school-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Express API foundation for Sanskruti Global School.",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.tools.json",
+    "lint": "eslint src scripts tests",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "pretest": "npm run build",
+    "test": "node --test tests/integration/*.test.ts",
+    "build:tools": "tsc -p tsconfig.scripts.json",
+    "migrate": "npm run build:tools && node --env-file-if-exists=.env dist/tools/scripts/migrate.js",
+    "seed": "npm run build:tools && node --env-file-if-exists=.env dist/tools/scripts/seed.js",
+    "create-admin": "npm run build:tools && node --env-file-if-exists=.env dist/tools/scripts/create-admin.js"
+  },
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.19.3",
+    "eslint": "^9.39.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "main": "dist/server.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
