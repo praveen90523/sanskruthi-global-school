@@ -12,18 +12,21 @@ const gallery: [GalleryAlbum["category"], string, string[]][] = [
 ];
 
 export function withPreviewImages(content: PublicContent): PublicContent {
-  if (process.env.NODE_ENV !== "development") return content;
   const assets = { ...content.media.assets };
   const slots = { ...content.media.slots };
+  const fallbackSlots: typeof slots = {};
   for (const { name, width, height, alt, slots: placements } of previewImages) {
     const id = "preview/" + name;
-    assets[id] = { id, kind: "image", alt: "Reference preview: " + alt, width, height, url: "/" + id + ".webp" };
-    for (const slot of placements) slots[slot] ??= id;
+    assets[id] = { id, kind: "image", alt, width, height, url: "/" + id + ".webp" };
+    for (const slot of placements) {
+      if (slots[slot]) fallbackSlots[slot] = id;
+      else slots[slot] = id;
+    }
   }
   const albums = content.albums.length ? content.albums : gallery.map(([category, title, names]) => ({
     id: "sample-" + names[0].split("/")[1], category, title,
     assetIds: names.map(name => "preview/" + name),
     coverAssetId: "preview/" + names[0],
   }));
-  return { ...content, media: { assets, slots }, albums };
+  return { ...content, media: { assets, slots, fallbackSlots }, albums };
 }

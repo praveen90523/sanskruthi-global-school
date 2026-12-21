@@ -6,9 +6,9 @@ import { mediaSlots, type ImageSlotId } from "@/data/media-slots";
 import { resolveAsset, resolveMedia } from "@/lib/media";
 import type { MediaLibrary } from "@/types/content";
 import type { ImageAsset } from "@/types/media";
-import { Icon } from "@/components/ui/icon";
 
-function ImageFrame({ asset, label, className = "", sizes, slotId, variant = "photo", preload = false, hideUnavailable = false }: {
+function ImageFrame({ asset: primary, fallback, label, className = "", sizes, slotId, variant = "photo", preload = false, hideUnavailable = false }: {
+  fallback?: ImageAsset;
   asset: ImageAsset | null;
   label: string;
   className?: string;
@@ -18,23 +18,16 @@ function ImageFrame({ asset, label, className = "", sizes, slotId, variant = "ph
   preload?: boolean;
   hideUnavailable?: boolean;
 }) {
-  const [failedSource, setFailedSource] = useState<string | null>(null);
-  const available = asset && failedSource !== asset.url;
+  const [failed, setFailed] = useState<string[]>([]);
+  const asset = primary && !failed.includes(primary.url) ? primary : fallback;
+  const available = asset && !failed.includes(asset.url);
   if (!available && hideUnavailable) return null;
 
   return (
     <div className={`media-frame media-frame--${variant} ${className}`} data-preview={available && asset.id.startsWith("preview/") || undefined} data-media-slot={slotId}>
       {available ? (
-        <Image src={asset.url} alt={asset.alt || label} fill sizes={sizes} preload={preload} className="media-image" onError={() => setFailedSource(asset.url)} />
-      ) : (
-        <div className="media-placeholder" role="img" aria-label={`${label}: original ${variant === "logo" ? "logo" : variant === "portrait" ? "portrait" : "image"} awaited`}>
-          <div className="media-placeholder-content">
-            <Icon name={variant === "logo" ? "image" : variant === "portrait" ? "users" : "building"} />
-            <span>{variant === "logo" ? "Logo awaited" : variant === "portrait" ? "Portrait awaited" : label}</span>
-            {variant !== "logo" && <small>Image placeholder</small>}
-          </div>
-        </div>
-      )}
+        <Image key={asset.url} unoptimized={asset.id.startsWith("preview/")} src={asset.url} alt={asset.alt || label} fill sizes={sizes} preload={preload} className="media-image" onError={() => setFailed(previous => [...previous, asset.url])} />
+      ) : null}
     </div>
   );
 }
@@ -49,7 +42,8 @@ export function SchoolImage({ slotId, library, ...props }: {
   hideUnavailable?: boolean;
 }) {
   const asset = resolveMedia(library, slotId);
-  return <ImageFrame {...props} slotId={slotId} sizes={props.sizes ?? "(max-width: 767px) 100vw, 40vw"} label={mediaSlots[slotId].label} asset={asset?.kind === "image" ? asset : null} />;
+  const fallback = resolveAsset(library, library.fallbackSlots?.[slotId]);
+  return <ImageFrame fallback={fallback?.kind === "image" ? fallback : undefined} {...props} slotId={slotId} sizes={props.sizes ?? "(max-width: 767px) 100vw, 40vw"} label={mediaSlots[slotId].label} asset={asset?.kind === "image" ? asset : null} />;
 }
 
 // Collection items (news/gallery/achievements) refer to assets, not fixed page slots.

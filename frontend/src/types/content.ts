@@ -3,6 +3,7 @@ import type { MediaAsset } from "./media";
 
 export interface MediaLibrary {
   assets: Record<string, MediaAsset>;
+  fallbackSlots?: Partial<Record<MediaSlotId, string>>;
   slots: Partial<Record<MediaSlotId, string>>;
 }
 

@@ -29,7 +29,7 @@ export function SchoolVideo({ slotId, posterSlotId, library }: {
         {video.transcript && <details className="video-transcript"><summary>Read video transcript</summary><p>{video.transcript}</p></details>}
       </> : <>
         <SchoolImage slotId={posterSlotId} library={library} sizes="(min-width: 900px) 55vw, 92vw" />
-        <figcaption className="video-placeholder-caption"><Icon name="film" /><div><strong>{mediaSlots[slotId].label}</strong><span>Video placeholder · Original school video awaited</span></div></figcaption>
+        <figcaption className="video-placeholder-caption"><Icon name="film" /><div><strong>{mediaSlots[slotId].label}</strong></div></figcaption>
       </>}
     </figure>
   );

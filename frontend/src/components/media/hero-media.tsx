@@ -28,8 +28,10 @@ export function HeroMedia({ library, children, actions }: {
   const poster = resolveMedia(library, "home.hero.poster");
   const seen = new Set<string>();
   const [failed, setFailed] = useState<string[]>([]);
+  const [replacements, setReplacements] = useState<MediaLibrary["slots"]>({});
+  const photos = { ...library, slots: { ...library.slots, ...replacements } };
   const slides = photoSlots.filter(slot => {
-    const asset = resolveMedia(library, slot);
+    const asset = resolveMedia(photos, slot);
     if (asset?.kind !== "image" || seen.has(asset.url) || failed.includes(slot)) return false;
     seen.add(asset.url);
     return true;
@@ -107,7 +109,7 @@ export function HeroMedia({ library, children, actions }: {
       cancelled = true;
       animations.forEach(animation => animation.cancel());
     };
-  }, [pending, reduced]);
+  }, [pending, reduced, replacements]);
 
   function move(direction: number) {
     if (!pending && count > 1) setPending({ slot: slides[(current + count + direction) % count], direction });
@@ -142,10 +144,15 @@ export function HeroMedia({ library, children, actions }: {
               <div key={slot} aria-hidden={!showing}
                 className={showing ? "hero-frame current" : incoming ? "hero-frame incoming" : "hero-frame"}
                 onErrorCapture={() => {
+                  const fallback = library.fallbackSlots?.[slot];
+                  if (fallback && !replacements[slot]) {
+                    setReplacements(previous => ({ ...previous, [slot]: fallback }));
+                    return;
+                  }
                   if (count) setFailed(previous => [...previous, slot]);
                   if (incoming || showing) setPending(null);
                 }}>
-                <SchoolImage slotId={slot} library={library} className="hero-poster" sizes="100vw" preload={showing} />
+                <SchoolImage slotId={slot} library={photos} className="hero-poster" sizes="100vw" preload={showing} />
               </div>
             );
           })}
